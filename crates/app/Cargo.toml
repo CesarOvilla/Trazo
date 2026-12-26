@@ -1,0 +1,28 @@
+[package]
+name = "trazo"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "trazo_app"
+
+[[bin]]
+name = "trazo"
+path = "src/main.rs"
+
+[dependencies]
+trazo-core.workspace = true
+trazo-brush.workspace = true
+trazo-tools.workspace = true
+trazo-io.workspace = true
+trazo-input.workspace = true
+eframe = { workspace = true, features = ["clipboard"] }
+serde.workspace = true
+serde_json.workspace = true
+rayon.workspace = true
+image.workspace = true
+ureq.workspace = true
+ed25519-dalek.workspace = true
+sha2.workspace = true
+rfd = { version = "0.17", default-features = false }

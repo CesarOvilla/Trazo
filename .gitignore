@@ -1,0 +1,6 @@
+/target
+/dist
+.DS_Store
+.impeccable/
+# Nunca subir la clave con que se firman las versiones.
+*.clave

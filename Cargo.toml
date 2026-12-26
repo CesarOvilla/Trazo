@@ -1,0 +1,36 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.4"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+trazo-core = { path = "crates/core" }
+trazo-brush = { path = "crates/brush" }
+trazo-tools = { path = "crates/tools" }
+trazo-io = { path = "crates/io" }
+trazo-input = { path = "crates/input" }
+rayon = "1.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "webp"] }
+eframe = { version = "0.38", default-features = false, features = ["default_fonts", "wgpu"] }
+raw-window-handle = "0.6"
+# TLS del sistema: usa los certificados de Windows y no compila C.
+ureq = { version = "3", default-features = false, features = ["native-tls"] }
+ed25519-dalek = "3"
+sha2 = "0.11"
+
+# Pintar en debug sin optimizar es inservible: el motor siempre va optimizado.
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+[profile.dev.package."*"]
+opt-level = 3
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

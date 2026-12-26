@@ -1,0 +1,13 @@
+[package]
+name = "trazo-brush"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+trazo-core.workspace = true
+rayon.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+image.workspace = true
