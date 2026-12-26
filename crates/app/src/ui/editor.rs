@@ -156,8 +156,17 @@ impl App {
         let picking = matches!(e.drag, Drag::Pick) || held.2 || e.hover_pick || e.tool == Tool::Picker;
         let mode_here = if e.hover_erase { Some(trazo_brush::BrushMode::Erase) } else { mode };
         let ring = |c: Pos2, r: f32| {
-            painter.circle_stroke(c, r + 0.6, Stroke::new(1.2, Color32::from_white_alpha(210)));
-            painter.circle_stroke(c, r - 0.4, Stroke::new(1.1, Color32::from_black_alpha(210)));
+            painter.circle_stroke(c, r, Stroke::new(3.6, Color32::from_white_alpha(230)));
+            painter.circle_stroke(c, r, Stroke::new(1.6, Color32::from_black_alpha(235)));
+        };
+        // La cruz de Windows cambia según la PC y sobre el lienzo blanco puede no verse.
+        let cross = |c: Pos2| {
+            for (width, extra, color) in [(4.0, 1.2, Color32::from_white_alpha(230)), (1.8, 0.0, Color32::from_black_alpha(235))] {
+                for d in [vec2(1.0, 0.0), vec2(-1.0, 0.0), vec2(0.0, 1.0), vec2(0.0, -1.0)] {
+                    painter.line_segment([c + d * (4.5 - extra), c + d * (11.0 + extra)], Stroke::new(width, color));
+                }
+                painter.circle_filled(c, width * 0.6, color);
+            }
         };
         if let Some(h) = hover {
             let icon = if held.0 || matches!(e.drag, Drag::Pan(_)) {
@@ -175,10 +184,12 @@ impl App {
                     }
                     CursorIcon::None
                 } else {
-                    CursorIcon::Crosshair
+                    cross(h);
+                    CursorIcon::None
                 }
             } else {
-                CursorIcon::Crosshair
+                cross(h);
+                CursorIcon::None
             };
             ui.ctx().set_cursor_icon(icon);
             if matches!(e.drag, Drag::Pick) {

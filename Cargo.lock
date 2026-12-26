@@ -2817,7 +2817,7 @@ checksum = "35ce68ad442924d0ecb5b35745e9f6c4acff2825ebb76cfccafacef9eed5315f"
 
 [[package]]
 name = "trazo"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "ed25519-dalek",
  "eframe",
@@ -2837,7 +2837,7 @@ dependencies = [
 
 [[package]]
 name = "trazo-brush"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "image",
  "rayon",
@@ -2847,7 +2847,7 @@ dependencies = [
 
 [[package]]
 name = "trazo-core"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "rayon",
  "serde",
@@ -2855,7 +2855,7 @@ dependencies = [
 
 [[package]]
 name = "trazo-input"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "eframe",
  "raw-window-handle",
@@ -2864,7 +2864,7 @@ dependencies = [
 
 [[package]]
 name = "trazo-io"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "bytes",
  "dirs",
@@ -2880,7 +2880,7 @@ dependencies = [
 
 [[package]]
 name = "trazo-tools"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "ab_glyph",
  "image",
