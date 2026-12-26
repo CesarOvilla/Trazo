@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Guía de Trazo</title>
+<meta name="claude:search" content="Guía visual en español de Trazo, una app de dibujo para Windows parecida a ibisPaint. Trae un recorrido interactivo donde se tocan los botones sobre capturas reales, los pasos para el primer dibujo, pinceles, capas, herramientas, atajos de teclado y cómo probar la tableta. Fondo amarillo, capturas grandes. También: manual, tutorial, cómo se usa.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14262a);--ink:light-dark(#16272c,#eef5f4);--soft:light-dark(#4b5f64,#b3c6c6);--hero:light-dark(#ffb224,#0f3d3c);--mist:light-dark(#d5e9e7,#1d3a3d);--line:light-dark(#c4d6d5,#35545a);--hot:#e25460}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Nunito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+h1,h2,h3,p{margin:0;text-wrap:balance}p{text-wrap:pretty;max-width:66ch}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800;line-height:1.05}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;line-height:1.08;margin-bottom:12px}
+h3,#st{font-size:21px;font-weight:800;line-height:1.2;margin-bottom:4px}
+img{display:block;max-width:100%;height:auto}
+.hero{background:var(--hero)}.mist{background:var(--mist)}
+.top{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:end;justify-content:space-between;margin-bottom:24px}
+.top p{max-width:46ch}
+#stage{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px #0004;background:#bebebe}
+#stage img{width:100%;aspect-ratio:1366/768}
+#stage button{position:absolute;transform:translate(-50%,-50%);padding:0;border:2px solid transparent;border-radius:10px;background:none;cursor:pointer}
+#stage button:hover{border-color:var(--hot);background:#e2546022}
+#stage.show button{border-color:var(--hot)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#say{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start;margin:20px 0 16px;min-height:6.4em}
+#say p{margin-top:2px}
+.btn{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--hero)}
+#chips{display:flex;flex-wrap:wrap;gap:8px}
+#chips .btn{border-color:transparent;background:light-dark(#fff8,#ffffff1a)}
+#chips .btn[aria-current=true]{background:var(--ink);color:var(--hero)}
+ol.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}
+.steps img,.duo img,.tools img{border-radius:10px;border:1px solid var(--line);margin-bottom:14px}
+.zoom{all:unset;display:block;cursor:zoom-in;border-radius:10px}
+.duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:40px;align-items:center}
+.duo.flip{grid-template-columns:minmax(0,4fr) minmax(0,5fr)}
+.duo img{margin:0}.white{background:#fff;padding:10px}
+.duo ul{margin:16px 0 0;padding:0;list-style:none}
+.duo li{padding:10px 0;border-top:1px solid var(--line)}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;margin-top:28px}
+.tools p{font-size:16px}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin-top:24px}
+.keys dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px}
+.keys dt,.keys dd{margin:0;padding:8px 0;border-top:1px solid var(--line)}
+.keys dt{font-weight:800}.keys h3{grid-column:1/-1;margin-bottom:8px}
+.tab{list-style:none;counter-reset:n;margin:24px 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.tab li{border-top:4px solid var(--ink);padding-top:12px}
+dialog{padding:0;border:0;background:none;max-width:96vw;max-height:96vh;margin:auto}
+dialog::backdrop{background:#0b1719dd}dialog img{max-height:94vh;border-radius:10px;cursor:zoom-out}
+code{font-size:.94em;overflow-wrap:anywhere}
+@media(max-width:820px){.steps,.duo,.duo.flip,.keys{grid-template-columns:minmax(0,1fr)!important}.tools,.tab{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{gap:24px}.duo.flip>:first-child{order:2}}
+@media(max-width:520px){.tools,.tab{grid-template-columns:minmax(0,1fr)}#say{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+
+<header class="band hero"><div class="in">
+<div class="top"><h1>Así es Trazo por dentro</h1><p>Toca los botones de la pantalla: cambian como en la app. Son capturas reales tomadas en Windows.</p></div>
+<div id="stage"><img id="shot" src="img/galeria.webp" width="1366" height="768" alt=""><span id="spots"></span></div>
+<div id="say" aria-live="polite"><div><h2 id="st">Galería</h2><p id="sp"></p></div><button class="btn" id="hint" aria-pressed="false">Marcar botones</button></div>
+<nav id="chips" aria-label="Pantallas"></nav>
+</div></header>
+
+<main>
+<section class="band"><div class="in">
+<h2>El primer dibujo, paso a paso</h2>
+<p>No hay que guardar nunca: cada cambio se guarda solo y arriba a la izquierda dice «Guardado».</p>
+<ol class="steps">
+<li><button class="zoom"><img src="img/nuevo.webp" width="1366" height="768" loading="lazy" alt="Ventana Nuevo dibujo con seis tamaños"></button><h3>Elige el tamaño</h3><p>Toca «Nuevo dibujo». Para empezar, «Cuadrado» va bien; «Boceto rápido» es más ligero.</p></li>
+<li><button class="zoom"><img src="img/pinceles.webp" width="1366" height="768" loading="lazy" alt="Lista de pinceles con muestra y ajustes"></button><h3>Escoge un pincel en «Ajustes»</h3><p>Cada pincel enseña cómo pinta. Al lado se cambia el grosor y qué pasa al apretar la pluma.</p></li>
+<li><button class="zoom"><img src="img/bote.webp" width="1366" height="768" loading="lazy" alt="Ajustes del bote de pintura"></button><h3>Rellena con el bote</h3><p>Si el color se escapa por una línea abierta, sube el cierre de huecos.</p></li>
+<li><button class="zoom"><img src="img/exportar.webp" width="1366" height="768" loading="lazy" alt="Menú Exportar una copia"></button><h3>Comparte con «Exportar»</h3><p>PNG para la mejor calidad, PNG sin fondo para stickers, JPEG para enviar y PSD con capas. También sale el video de cómo lo dibujaste.</p></li>
+</ol></div></section>
+
+<section class="band mist"><div class="in duo">
+<button class="zoom"><img class="white" src="img/pinceles-muestra.webp" width="1500" height="1310" loading="lazy" alt="Trazos de los pinceles de Trazo: plumas, lápices, acuarela, óleo, aerógrafo, estrellas, corazones y hojas"></button>
+<div><h2>25 pinceles que responden a la presión</h2><p>En cada muestra, la línea de arriba cambia la presión; la de abajo aprieta parejo, como con ratón.</p>
+<ul><li><b>Básicos:</b> pluma, pluma dura, pluma G, plumilla y marcador.</li><li><b>Lápices:</b> lápiz, portaminas, carboncillo, crayón y pastel.</li><li><b>Pintura:</b> acuarela, óleo, gouache y aerógrafos.</li><li><b>Efectos:</b> brillos, estrellas, corazones, hojas y salpicadura.</li><li><b>Gomas y mezcla:</b> dos gomas, difuminador y desenfoque.</li></ul></div>
+</div></section>
+
+<section class="band"><div class="in duo flip">
+<div><h2>Capas para no arruinar nada</h2><p>Dibuja la línea en una capa y el color en otra de abajo. Así puedes borrar una sin tocar la otra.</p>
+<ul><li><b>Ojo:</b> esconde o muestra la capa.</li><li><b>Las tres rayas:</b> arrástralas para cambiar el orden.</li><li><b>Recortar:</b> lo que pintas solo se ve sobre la capa de abajo. Ideal para sombras.</li><li><b>Fijar forma:</b> pintas solo encima de lo que ya hay.</li><li><b>Bloquear:</b> nadie la modifica por accidente.</li></ul></div>
+<button class="zoom"><img src="img/capas.webp" width="1366" height="768" loading="lazy" alt="Panel de capas con cinco capas"></button>
+</div></section>
+
+<section class="band mist"><div class="in"><h2>Más herramientas</h2><div class="tools" id="tools"></div></div></section>
+
+<section class="band"><div class="in"><h2>Atajos para la otra mano</h2><p>La tableta H420X no tiene botones, así que el teclado ayuda mucho. Los dos de la pluma sí sirven: uno borra y el otro toma un color al apoyarla. La lista también está en la app: Vista → Atajos del teclado.</p><div class="keys" id="keys"></div></div></section>
+
+<section class="band hero"><div class="in"><h2>Conectar la tableta Huion</h2>
+<ol class="tab"><li><h3>Instala el driver</h3><p>El oficial de Huion para la H420X.</p></li><li><h3>Instala Trazo</h3><p>Si sale el aviso azul: «Más información» y «Ejecutar de todas formas».</p></li><li><h3>Prueba la presión</h3><p>Abre <code>ProbarTableta.exe</code> y dibuja. El número debe cambiar al apretar.</p></li><li><h3>¿No cambia?</h3><p>Marca o desmarca «Enable Windows Ink» en el driver y prueba otra vez.</p></li></ol>
+<p><code>ProbarTableta.exe</code> está en <code>%LOCALAPPDATA%\Programs\Trazo</code>. Se probó con una Huion H420X en Windows 11, sin instalar su driver. Con el driver, los botones de la pluma hacen lo que diga su configuración. Si la PC tiene activo el Control inteligente de aplicaciones, bloqueará el instalador porque no lleva firma digital.</p></div></section>
+</main>
+<dialog id="big"></dialog>
+<script>
+{
+const $=i=>document.getElementById(i);
+// [nombre, explicación]
+const S={
+galeria:['Galería','Aquí están todos los dibujos. Toca uno para seguirlo o «Nuevo dibujo» para empezar. Los tres puntos sirven para renombrar, duplicar o borrar.'],
+nuevo:['Nuevo dibujo','Tamaños listos con nombre claro, o uno a tu medida. Luego, «Empezar a dibujar».'],
+papelera:['Papelera','Lo borrado se queda 30 días y se puede recuperar.'],
+editor:['Dibujar','Abajo están el grosor, la opacidad y los botones principales. Arriba, las ayudas. El color queda siempre a la vista.'],
+pinceles:['Ajustes: pinceles','La lista de pinceles, con sus ajustes al lado. «Volver a como venía» deshace lo que hayas movido.'],
+herramientas:['Herramientas','Todo lo que no es pincel: transformar, lazo, bote, figuras, texto, filtros y más. Toca una.'],
+capas:['Capas','Cada capa es una hoja transparente. La de arriba tapa a la de abajo.'],
+seleccion:['Selección','Elige una zona con lazo, rectángulo o varita: lo que hagas después solo afecta ahí.'],
+pulso:['Pulso firme','Suaviza el temblor de la mano. Súbelo para líneas largas y limpias.'],
+reglas:['Reglas y simetría','«Espejo» copia lo que dibujas al otro lado; «Mandala» lo repite en círculo.'],
+vista:['Vista','Acercar, girar o ver en espejo sin cambiar el dibujo. Aquí también se prende la vista previa y el tema oscuro.'],
+acercado:['Vista previa','El recuadro enseña el dibujo completo mientras trabajas de cerca. El marco rojo marca la zona que ves en grande; toca otra parte del recuadro para ir ahí.'],
+exportar:['Exportar','Guarda una copia para compartir. El original sigue en la galería.'],
+oculta:['Sin botones','Todo el espacio para el dibujo. «Mostrar» los trae de vuelta.'],
+goma:['Goma','Dura o suave, con su propio grosor. El botón del pincel alterna entre pintar y borrar.'],
+bote:['Bote','Rellena de color hasta la línea, y puede cerrar huecos.'],
+figuras:['Figuras','Líneas, cuadros, óvalos, polígonos y estrellas, rellenos o en contorno.'],
+degradado:['Degradado','Arrastra para pasar de un color a otro.'],
+texto:['Texto','Escribe, elige la letra y arrastra en el lienzo para colocarlo.'],
+transformar:['Transformar','Mueve, agranda, gira o pon en perspectiva. No cambia nada hasta «Aceptar».'],
+filtros:['Filtros','17 efectos. Al elegir uno se ajusta viéndolo sobre el dibujo.'],
+calcar:['Calcar una imagen','Elige una foto o dibujo: queda tenue y dibujas encima. Se puede aclarar, mover, ocultar o quitar, y no sale al exportar.'],
+lienzo:['Lienzo','Recortar, cambiar tamaño, girar o voltear el dibujo entero.'],
+atajos:['Atajos del teclado','La lista completa, siempre a mano.']};
+const bar=[['goma',826,737],['herramientas',899,737],['pinceles',972,737],['editor',1030,737],['oculta',1088,737],['capas',1269,737],['galeria',1327,737],['seleccion',814,40],['pulso',874,40],['reglas',930,40],['vista',986,40],['exportar',1043,40]];
+const ok=[['editor',65,737,110,44],['editor',1300,737,115,44]];
+const X={galeria:[['nuevo',151,180,246,192],['editor',415,180,246,192],['papelera',1227,42,118,44]],nuevo:[['editor',844,586,158,44],['galeria',712,586,88,44]],papelera:[],oculta:[['editor',1324,729,64,56]],transformar:ok,texto:ok,atajos:[['vista',1035,632,75,44]],
+herramientas:[...bar,['transformar',687,493,80,50],['seleccion',856,493,80,50],['filtros',1025,493,80,50],['goma',772,551,80,50],['bote',1025,551,80,50],['figuras',687,609,80,50],['degradado',771,609,80,50],['texto',856,609,80,50],['lienzo',1025,609,80,50],['calcar',855,663,420,44]],
+vista:[...bar,['atajos',915,458,300,44]]};
+const go=k=>{
+ $('shot').src=`img/${k}.webp`;$('shot').alt='Captura de Trazo: '+S[k][0];$('st').textContent=S[k][0];$('sp').textContent=S[k][1];
+ $('spots').innerHTML=(X[k]||bar).map(([t,x,y,w=56,h=54])=>{if(t===k)t='editor';return`<button data-k="${t}" aria-label="${S[t][0]}" title="${S[t][0]}" style="left:${x/13.66}%;top:${y/7.68}%;width:${w/13.66}%;height:${h/7.68}%"></button>`}).join('');
+ document.querySelectorAll('#chips .btn').forEach(b=>b.setAttribute('aria-current',b.dataset.k===k));
+};
+$('chips').innerHTML=Object.keys(S).filter(k=>k!=='atajos').map(k=>`<button class="btn" data-k="${k}">${S[k][0].replace('Ajustes: p','P')}</button>`).join('');
+for(const i of['spots','chips'])$(i).addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)go(b.dataset.k)});
+$('hint').addEventListener('click',()=>{const on=$('stage').classList.toggle('show');$('hint').setAttribute('aria-pressed',on)});
+go('editor');
+$('tools').innerHTML=[['acercado','Vista previa','El dibujo completo en un recuadro. Se puede mover, agrandar o cerrar.'],['calcar','Calcar una imagen','Queda tenue y repasas encima. Está en Herramientas y no sale al exportar.'],['transformar','Transformar','Tira de los puntos para agrandar, y del círculo de arriba para girar.'],['filtro','Filtros en vivo','Mueve los valores y mira el resultado. «Ver original» compara.'],['reglas','Simetría','El mandala repite el trazo. Arrastra el centro a donde quieras.'],['oscuro','Tema oscuro','Para dibujar de noche. Se cambia en Vista.']].map(([f,t,p])=>`<div><button class="zoom"><img src="img/${f}.webp" width="1366" height="768" loading="lazy" alt="Captura: ${t}"></button><h3>${t}</h3><p>${p}</p></div>`).join('');
+$('keys').innerHTML=[['Dibujar',[['B','Pincel'],['E','Goma'],['I o Alt','Tomar un color'],['G','Bote'],['[ y ]','Más delgado o grueso'],['Ctrl + Z','Deshacer'],['Ctrl + Y','Rehacer'],['Pluma: botón de arriba','Borrar mientras lo aprietas'],['Pluma: botón de abajo','Tomar un color']]],['Moverse',[['Espacio + arrastrar','Mover el lienzo'],['Rueda','Acercar o alejar'],['R + arrastrar','Girar'],['Ctrl + 0','Ver todo el dibujo'],['H','Ver en espejo'],['N','Mostrar o quitar la vista previa'],['Tab','Ocultar botones']]],['Seleccionar',[['L','Lazo'],['V','Transformar'],['Ctrl + A','Seleccionar todo'],['Ctrl + D','Quitar la selección'],['Ctrl + C / X / V','Copiar, cortar, pegar'],['Supr','Borrar lo seleccionado']]]].map(([t,r])=>`<dl><h3>${t}</h3>${r.map(([k,d])=>`<dt>${k}</dt><dd>${d}</dd>`).join('')}</dl>`).join('');
+const big=$('big');big.append(new Image());
+document.addEventListener('click',e=>{const z=e.target.closest('.zoom');if(z){const i=z.querySelector('img');big.firstChild.src=i.src;big.firstChild.alt=i.alt;big.showModal()}else if(e.target.closest('#big'))big.close()});
+}
+</script></body></html>
